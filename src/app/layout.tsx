@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
 export const metadata: Metadata = {
-  title: "Contact Us | CorporateModern",
-  description: "성공을 위한 첫 걸음 - CorporateModern 비즈니스 문의하기",
+  title: "AI-Easy-Guide | AI 입문자를 위한 가이드 및 팁 공유 플랫폼",
+  description:
+    "초보자도 쉽게 따라 할 수 있는 카테고리별 AI 툴 탐색, 단계별 실전 가이드, 그리고 집단지성 기반의 팁 공유 게시판을 제공합니다.",
 };
 
 export default function RootLayout({
@@ -19,14 +13,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${inter.variable} h-full antialiased`}>
+    <html lang="ko" className="h-full antialiased">
       <head>
+        {/* Load Inter font and Material Symbols via CDN to prevent offline build issues */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet"
+        />
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-on-surface">
+      <body className="min-h-full flex flex-col bg-background text-on-background">
         {children}
       </body>
     </html>
